@@ -352,9 +352,9 @@ document.addEventListener('DOMContentLoaded', () => {
     function handleSelectedFile(file) {
         if (file.size > 2 * 1024 * 1024) {
             playErrorBuzz();
-            showToast('Dosya Çok Büyük', 'Seçilen dosya 2MB sınırını aşıyor!', 'error');
+            showToast('Dosya Çok Büyük', 'Seçilen dosya 2 MB sınırını aşıyor!', 'error');
             fileInput.value = '';
-            fileSelectedName.textContent = '❌ Hata: Dosya 2MB sınırını aşıyor';
+            fileSelectedName.textContent = '❌ Hata: Dosya 2 MB sınırını aşıyor';
             selectedFileObj = null;
             return;
         }
@@ -771,7 +771,7 @@ Origin: http://localhost:5173`;
             }
         } catch (err) {
             regexResultBox.className = 'regex-result bad';
-            regexResultBox.textContent = `✗ Geçersiz Regex sözdizimi: ${err.message}`;
+            regexResultBox.textContent = `✗ Geçersiz Regex söz dizimi: ${err.message}`;
         }
     }
 

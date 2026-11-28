@@ -8,7 +8,7 @@
 **Takım:** Ş.B. Mimari  
 **Ekip:** Musa Korkut (Çeviri), Mert Özsoy (Uygulama & Kod), Yaren Soysal (Sunum), Turan Tosun (Soru-Cevap) 
 
-> **Nasıl çalışıyoruz?** Bu sorular; çevirimizi baştan sona okumayan, sunumumuzu dinlemeyen ve stüdyo uygulamamızı derinlemesine incelemeyen kişilerin genel-geçer tahminlerle **asla doğru yanıtlayamayacağı**, MDN standartları ve modern derleme ekosistemine dayalı **kasıtlı tuzaklı ve derin mimari senaryolardan** oluşur. Göreviniz, kodu zihninizde çalıştırıp (*mental execution*) tarayıcının ve derleme araçlarının perde arkasında ne yaptığını açıklamaktır.  
+> **Nasıl çalışıyoruz?** Bu sorular; çevirimizi baştan sona okumayan, sunumumuzu dinlemeyen ve stüdyo uygulamamızı derinlemesine incelemeyen kişilerin genelgeçer tahminlerle **asla doğru yanıtlayamayacağı**, MDN standartları ve modern derleme ekosistemine dayalı **kasıtlı tuzaklı ve derin mimari senaryolardan** oluşur. Göreviniz, kodu zihninizde çalıştırıp (*mental execution*) tarayıcının ve derleme araçlarının perde arkasında ne yaptığını açıklamaktır.  
 > **Zorluk:** ⭐⭐⭐⭐⭐ İleri Düzey (Senior / Mülakat Seviyesi)
 
 ---
@@ -156,7 +156,7 @@ Kullanıcı giriş kutusunu **hiçbir şey yazmadan tamamen boş bırakır** ve 
 ### Soru 4 — Çoklu Onay Kutuları ve `Object.fromEntries` Veri Buharlaşması ⭐⭐⭐⭐⭐
 *Kapsam: Canlı Uygulamamız (Console Payload Inspector) & Web Forms FormData Mimarisi*
 
-Uygulamamızdaki sistem mimarisinde aktif edilecek mikro servisleri seçmek için aynı ada (`name`) sahip çoklu onay kutuları kullanılmıştır:
+Uygulamamızdaki sistem mimarisinde aktif edilecek mikroservisleri seçmek için aynı ada (`name`) sahip çoklu onay kutuları kullanılmıştır:
 
 ```html
 <form id="techForm">
@@ -197,7 +197,7 @@ Uygulamamızdaki sistem mimarisinde aktif edilecek mikro servisleri seçmek içi
   console.log(jsonPayload);
   // Çıktı: { services: ["Auth-API", "Payment-Gateway", "Logger-Service"] }
   ```
-* **Akılda Kalacak Cümle:** *"fromEntries son geleni tutar, öncekileri yutar; çoklu seçimde ilacın `formData.getAll()`'dır."*
+* **Akılda Kalacak Cümle:** *"fromEntries son geleni tutar, öncekileri yutar; çoklu seçimde ilacın `formData.getAll()`'dur."*
 
 ---
 
@@ -223,10 +223,10 @@ validateIPv4("10.0.0.1");
 2. Neden Senaryo A'da bu optimizasyon yapılamazken Senaryo B'de bundler kullanılmayan 99 fonksiyonu paketten tamamen atabilir? (Çalışma zamanı vs Derleme zamanı farkı nedir?)
 
 * **Cevap:**
-  1. Senaryo B'de üretim paketi yalnızca birkaç yüz bayt olurken, Senaryo A'da 350 KB'lık dosyanın tamamı pakete gömülür. Bu optimizasyon tekniğinin adı **Tree-Shaking** (Ölü kod ayıklama / Dead Code Elimination)'dir.
+  1. Senaryo B'de üretim paketi yalnızca birkaç yüz bayt olurken, Senaryo A'da 350 KB'lık dosyanın tamamı pakete gömülür. Bu optimizasyon tekniğinin adı **Tree-Shaking** (Ölü Kod Ayıklama / Dead Code Elimination) tekniğidir.
   2. *Neden?*
-     - **CommonJS (`require`):** Dinamiktir (*dynamic import*). Kodun çalışma zamanında (`runtime`), hatta bir `if` koşulu ya da döngü içinde (`if (debug) require(...)`) çağrılabilir. Derleyici (Vite/Rollup/Webpack) derleme anında o fonksiyonun kesin olarak kullanılıp kullanılmayacağını garanti edemez; bu nedenle güvenli tarafta kalmak için tüm dosyayı pakete dahil etmek zorundadır.
-     - **ES Modules (`import / export`):** Statiktir (*static module structure*). `import` ifadeleri yalnızca dosyanın en üst seviyesinde yer alabilir ve koşula bağlanamaz. Derleyici, kod hiç çalışmadan önce Soyut Sözdizim Ağacı (AST - *Abstract Syntax Tree*) analizi yaparak hangi fonksiyonların çağrıldığını, hangilerinin ise hiç kullanılmadığını kesin olarak belirler ve kullanılmayan fonksiyonları ağaçtan silkeler (*shakes the tree*).
+     - **CommonJS (`require`):** Dinamiktir (*dinamik yükleme*). Kodun çalışma zamanında (`runtime`), hatta bir `if` koşulu ya da döngü içinde (`if (debug) require(...)`) çağrılabilir. Derleyici (Vite/Rollup/Webpack) derleme anında o fonksiyonun kesin olarak kullanılıp kullanılmayacağını garanti edemez; bu nedenle güvenli tarafta kalmak için tüm dosyayı pakete dahil etmek zorundadır.
+     - **ES Modules (`import / export`):** Statiktir (*static module structure*). `import` ifadeleri yalnızca dosyanın en üst seviyesinde yer alabilir ve koşula bağlanamaz. Derleyici, kod hiç çalışmadan önce Soyut Söz Dizimi Ağacı (AST - *Abstract Syntax Tree*) analizi yaparak hangi fonksiyonların çağrıldığını, hangilerinin ise hiç kullanılmadığını kesin olarak belirler ve kullanılmayan fonksiyonları ağaçtan silkeler (*shakes the tree*).
 * **Düzeltme:**
   Modern web derleme araçlarında ağaç budama (tree-shaking) performansından tam faydalanmak için daima ES Modules (`import/export`) standartları kullanılmalı ve `package.json` dosyasına `"sideEffects": false` direktifi eklenmelidir.
 * **Akılda Kalacak Cümle:** *"CommonJS derleyiciyi kör eder; ağacı sallayıp gereksiz yaprakları dökmek istiyorsan ESM şarttır."*

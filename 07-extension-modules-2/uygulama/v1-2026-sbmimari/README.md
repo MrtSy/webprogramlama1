@@ -9,7 +9,7 @@
 ---
 
 ## 📌 Proje ve Mimari Vizyon
-Bu proje, standart bir form ödevinin ötesine geçerek **"Sistem Mimarları DevOps & Form Tooling Platformu"** olarak tasarlanmıştır. MDN Web Docs dökümantasyonundaki iki büyük modül (Web Forms ve Client-Side Tools) tek bir çatı altında interaktif olarak birleştirilmiştir.
+Bu proje, standart bir form ödevinin ötesine geçerek **"Sistem Mimarları DevOps & Form Tooling Platformu"** olarak tasarlanmıştır. MDN Web Docs dokümantasyonundaki iki büyük modül (Web Forms ve Client-Side Tools) tek bir çatı altında interaktif olarak birleştirilmiştir.
 
 ### 🌟 Öne Çıkan Özellikler
 
@@ -18,7 +18,7 @@ Bu proje, standart bir form ödevinin ötesine geçerek **"Sistem Mimarları Dev
 - **Canlı Constraint Validation API HUD (Debugger):** Kullanıcı yazı yazarken tarayıcının yerleşik `validity` nesnesini (`valid`, `valueMissing`, `typeMismatch`, `patternMismatch`, `tooShort`) anlık olarak ekrana basan canlı denetim paneli.
 - **Regex Doğrulama:** `^SRV-[0-9]{4}$` sunucu kodu regex kuralı.
 - **Gelişmiş CSS UI Sözde Sınıfları:** `:valid`, `:invalid`, `:focus` efektleri, sallantı animasyonu (`shake`) ve modern dark mode glassmorphism.
-- **Sürükle-Bırak Dosya Yükleyici (Drag & Drop):** 2MB dosya boyutu sınırı, MIME tipi ve boyut hesabı.
+- **Sürükle-Bırak Dosya Yükleyici (Drag & Drop):** 2 MB dosya boyutu sınırı, MIME tipi ve boyut hesabı.
 - **Ses Efektleri & Toast Bildirimleri:** Web Audio API ile çalışan fütüristik ses bildirimleri (kapatılıp açılabilir).
 
 #### 2. Client-Side Toolchain & Ağ İnceleyici (Sağ Panel)
